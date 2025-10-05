@@ -1,0 +1,6 @@
+# Ignore all directories except tmux, nvim, and aerospace
+/*
+!/tmux/
+!/nvim/
+!/aerospace/
+!.gitignore

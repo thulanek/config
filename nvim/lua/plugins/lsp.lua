@@ -1,0 +1,15 @@
+return {}
+-- -- ~/.config/nvim/lua/plugins/lsp.lua
+-- return {
+--   "neovim/nvim-lspconfig",
+--   config = function()
+--     local lspconfig = require("lspconfig")
+--
+--     -- Example: Configure tsserver (TypeScript/JavaScript)
+--     lspconfig.tsserver.setup({
+--       capabilities = require("cmp_nvim_lsp").default_capabilities(),
+--     })
+--
+--     -- Add more language servers as needed
+--   end,
+-- }
