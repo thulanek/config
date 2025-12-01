@@ -1,0 +1,100 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      // "shift shift": "file_finder::Toggle"
+    }
+  },
+  {
+    "context": "Editor && vim_mode == insert",
+    "bindings": {
+      // "j k": "vim::NormalBefore"
+      // KK -> <Esc> k a
+      "shift-k shift-k": ["workspace::SendKeystrokes", "escape k a"],
+      // JJ -> <Esc> j a
+      "shift-j shift-j": ["workspace::SendKeystrokes", "escape j a"],
+      // LL -> <Esc> l a
+      "shift-l shift-l": ["workspace::SendKeystrokes", "escape l a"],
+      // HH -> <Esc> h a
+      "shift-h shift-h": ["workspace::SendKeystrokes", "escape h a"],
+      // PP -> <Esc> p a
+      "shift-p shift-p": ["workspace::SendKeystrokes", "escape p a"],
+
+      // i: ",," -> <Esc> g $ a ,
+      ", ,": ["workspace::SendKeystrokes", "escape g $ a ,"]
+    }
+  },
+  // NORMAL-mode U/D, xx, R, ==, <leader>ca, ",,"
+  {
+    "context": "Editor && vim_mode == normal",
+    "bindings": {
+      // forward sneak (like s in vim-sneak / leap start)
+      "s": "vim::PushSneak",
+      // backward sneak
+      "shift-s": "vim::PushSneakBackward",
+      // U -> <C-u>zz
+      "shift-u": ["workspace::SendKeystrokes", "ctrl-u z z"],
+      // D -> <C-d>zz
+      "shift-d": ["workspace::SendKeystrokes", "ctrl-d z z"],
+
+      // xx -> Vx
+      "x x": ["workspace::SendKeystrokes", "shift-v x"],
+
+      // R disabled (no-op-ish: just ensure we stay in normal mode)
+      "shift-r": "vim::SwitchToNormalMode",
+
+      // == -> ggVG (select entire buffer)
+      "= =": "vim::EntireFile",
+
+      // <leader>ca -> code action (assumes <leader> is <Space>)
+      // Sends "g ." which is Zed's default Vim code action shortcut.
+      "space c a": ["workspace::SendKeystrokes", "g ."],
+
+      // n: ",," -> g$a,<Esc>
+      ", ,": ["workspace::SendKeystrokes", "g $ a , escape"],
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneLeft",
+      "space space": "file_finder::Toggle",
+      "space w v": "pane::SplitRight",
+      "space w h": "pane::SplitDown",
+      "space x x": "pane::CloseActiveItem",
+      "space t": "terminal_panel::Toggle",
+      "space b": "project_panel::ToggleFocus",
+      "space s s": "pane::CloseCleanItems"
+      // "ctrl-h ctrl-h": "workspace::ActivatePreviousPane",
+      // "ctrl-l ctrl-l": "workspace::ActivateNextPane"
+    }
+  },
+
+  // VISUAL-mode J/K line move
+  {
+    "context": "Editor && vim_mode == visual",
+    "bindings": {
+      // v: J -> move selection down
+      "shift-j": "editor::MoveLineDown",
+      // v: K -> move selection up
+      "shift-k": "editor::MoveLineUp"
+    }
+  },
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-t": "terminal_panel::Toggle"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-t": null
+    }
+  }
+]
